@@ -14,18 +14,12 @@ img { max-width: 100%; }
 body { margin: 0; background: #121417; font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; color: #121417; }
 a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
 .slides { scrollbar-width: thin; }
-.panels { display: grid; grid-template-columns: 1.15fr 1fr; border: 4px solid #121417; background: #121417; gap: 4px; }
-.panel { position: relative; background: #F2C919; padding: clamp(22px, 3vw, 36px); box-sizing: border-box; min-width: 0; }
-.panel .no { position: absolute; top: -4px; left: -4px; width: 52px; height: 52px; border-radius: 50%; background: #FBF3E2; border: 3px solid #121417; display: flex; align-items: center; justify-content: center; font-family: 'Dela Gothic One', sans-serif; font-size: 26px; color: #121417; z-index: 2; }
-.panel .tag { position: absolute; top: 14px; left: 68px; z-index: 2; background: #121417; color: #F2C919; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; padding: 4px 12px; border-radius: 999px; }
-.panel h3 { margin: 0 0 10px 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; color: #121417; }
-.panel p { margin: 0; font-size: 16px; line-height: 1.85; color: #121417; }
-.panel:not(.p-photo) { padding-top: 72px; }
-.p-photo { grid-row: span 2; padding: 0; display: flex; flex-direction: column; }
-.p-photo img { display: block; width: 100%; flex: 1 1 auto; min-height: 260px; object-fit: cover; }
-.p-photo .txt { padding: clamp(22px, 3vw, 36px); }
-.p-wide { grid-column: span 2; }
-@media (max-width: 760px) { .panels { border-width: 3px; gap: 3px; } .panel { padding: 14px 12px; } .panel:not(.p-photo) { padding-top: 54px; } .panel.p-photo { padding: 0; } .panel .no { width: 40px; height: 40px; font-size: 19px; border-width: 2px; } .panel .tag { left: 46px; top: 9px; font-size: 11px; padding: 3px 9px; } .panel h3 { font-size: 15px; margin-bottom: 6px; } .panel p { font-size: 12.5px; line-height: 1.7; } .p-photo .txt { padding: 12px; } .p-photo img { min-height: 170px; } }
+.nap { position: relative; height: 320vh; background: #1E2A33; }
+.nap-stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.nap-frame { position: relative; aspect-ratio: 2 / 3; height: min(90vh, calc((100vw - 24px) * 1.5)); height: min(90svh, calc((100vw - 24px) * 1.5)); filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4)); }
+.np { position: absolute; inset: 0; background: url(img/napolitan-poster.jpg) center / 100% 100% no-repeat; will-change: transform, opacity; }
+.nap-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.3em; color: #F4F1EA; white-space: nowrap; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+@media (prefers-reduced-motion: reduce) { .nap { height: auto; } .nap-stick { position: static; height: auto; padding: 24px 0; } .nap-hint { display: none; } }
 .base:hover circle, .base:focus-visible circle, .base:hover polygon { fill: #F2C919; }
 @media (prefers-reduced-motion: reduce) { .ball { display: none; } }
 .score-cell { flex: 1 1 130px; box-sizing: border-box; min-width: 0; padding: 12px 14px; border: 2px solid #2B3A45; background: #0E1216; display: flex; flex-direction: column; gap: 3px; }
@@ -34,7 +28,7 @@ a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
 </style>
 </head>
 <body>
-<div style="width: 100%; background: #121417; overflow: hidden">
+<div style="width: 100%; background: #121417; overflow: clip">
 
 <!-- HERO: 夜の外観 -->
 <section style="position: relative; overflow: hidden; background: #0E1216; min-height: clamp(300px, 82vw, 700px); display: flex; flex-direction: column; justify-content: space-between">
@@ -102,39 +96,16 @@ a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
   </div>
 </section>
 
-<!-- ナポリタンのこだわり（コマ割り） -->
-<section id="kodawari" style="background: #FBF3E2; padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 56px)">
-  <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
-    <div style="display: flex; flex-direction: column; gap: 12px">
-      <span style="font-weight: 700; letter-spacing: 0.3em; font-size: 13px; color: #D4262D">NAPOLITAN</span>
-      <h2 style="margin: 0; font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif; font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.3; color: #121417; text-wrap: balance">ナポリタンに、<wbr>命をかけてます。</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.9; color: #4A5159; max-width: 36em">［仮］一塁側の名物ナポリタンのこと。（作り方の細かい部分は書かず、思いや魅力を中心に。内容は店長さんと決めます）</p>
+<!-- ナポリタン：スクロールでコマが揃う -->
+<section id="kodawari" class="nap" aria-label="一塁側のナポリタン">
+  <div class="nap-stick">
+    <div class="nap-frame" role="img" aria-label="一塁側のナポリタンを紹介するマンガ風のポスター。こだわりの食材で、昔ながらの味を。その味の秘密は企業秘密。一塁側で、極上のナポリタンを。">
+      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 39.84%, 49.41% 39.58%, 0.00% 36.85%)"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 36.20%, 49.41% 39.06%, 47.66% 70.57%, 0.00% 71.35%)"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(49.41% 39.06%, 100.00% 39.32%, 100.00% 69.79%, 47.66% 70.57%)"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 70.83%, 100.00% 69.40%, 100.00% 100.00%, 0.00% 100.00%)"></div>
     </div>
-    <div class="panels">
-      <div class="panel p-photo">
-        <span class="no">1</span><span class="tag">思い</span>
-        <img loading="lazy" decoding="async" src="img/napolitan.jpg" alt="白い皿に盛られたナポリタン">
-        <div class="txt" style="background: #F2C919">
-          <h3>［仮］なぜ、ナポリタンなのか。</h3>
-          <p>［仮］お店を始めたきっかけや、ナポリタンへの思い入れを書きます。</p>
-        </div>
-      </div>
-      <div class="panel">
-        <span class="no">2</span><span class="tag">名物</span>
-        <h3>［仮］名物になった理由。</h3>
-        <p>［仮］常連さんに愛されてきたエピソードなどを書きます。</p>
-      </div>
-      <div class="panel">
-        <span class="no">3</span><span class="tag">相性</span>
-        <h3>［仮］ビールに合う一皿。</h3>
-        <p>［仮］おすすめの飲み物との合わせ方を書きます。</p>
-      </div>
-      <div class="panel p-wide">
-        <span class="no">4</span><span class="tag">食べ方</span>
-        <h3>［仮］熱々のうちに、どうぞ。</h3>
-        <p>［仮］量、価格、おすすめの食べ方を書きます。</p>
-      </div>
-    </div>
+    <span class="nap-hint" aria-hidden="true">スクロールでコマが揃う</span>
   </div>
 </section>
 
@@ -216,6 +187,26 @@ a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
     bs.forEach(function(b,i){ b.classList.toggle('hit', t>=i+0.98); });
     msg.textContent = t>=3.95 ? 'ホームイン！' : (t<0.03 ? 'スクロールで進む' : '');
     msg.className = 'msg' + (t<0.03 ? ' hint' : '');
+  }
+  window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+})();
+
+(function(){
+  var sec=document.getElementById('kodawari'); if(!sec) return;
+  var pcs=[].slice.call(sec.querySelectorAll('.np')); var hint=sec.querySelector('.nap-hint');
+  var cfg=[{a:0.00,b:0.40,x:0,y:-75,r:-3},{a:0.12,b:0.52,x:-85,y:0,r:-10},{a:0.24,b:0.64,x:85,y:12,r:9},{a:0.36,b:0.76,x:0,y:80,r:3}];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ease(t){return 1-Math.pow(1-t,3);}
+  function clamp(v){return Math.min(1,Math.max(0,v));}
+  function update(){
+    var h=window.innerHeight, rect=sec.getBoundingClientRect(), total=sec.offsetHeight-h;
+    var p=reduce?1:clamp((h*0.6-rect.top)/(h*0.6+total*0.8));
+    cfg.forEach(function(c,i){
+      var t=clamp((p-c.a)/(c.b-c.a)), k=1-ease(t);
+      pcs[i].style.transform='translate('+(c.x*k).toFixed(2)+'%,'+(c.y*k).toFixed(2)+'%) rotate('+(c.r*k).toFixed(2)+'deg)';
+      pcs[i].style.opacity=clamp(t*3).toFixed(2);
+    });
+    if(hint) hint.style.opacity=(1-clamp((p-0.6)/0.15)).toFixed(2);
   }
   window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
 })();
