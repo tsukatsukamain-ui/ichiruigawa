@@ -8,18 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap">
+<script>document.documentElement.className+=" js";</script>
 <style>
 html { scroll-behavior: smooth; }
 img { max-width: 100%; }
 body { margin: 0; background: #121417; font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; color: #121417; }
 a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
 .slides { scrollbar-width: thin; }
-.nap { position: relative; height: 320vh; background: #1E2A33; }
-.nap-stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.nap-frame { position: relative; aspect-ratio: 2 / 3; height: min(90vh, calc((100vw - 24px) * 1.5)); height: min(90svh, calc((100vw - 24px) * 1.5)); filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4)); }
+.nap { position: relative; background: #1E2A33; padding: clamp(28px, 6vw, 72px) 12px; display: flex; justify-content: center; }
+.nap-frame { position: relative; width: min(100%, 640px); aspect-ratio: 2 / 3; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4)); }
 .np { position: absolute; inset: 0; background: url(img/napolitan-poster.jpg) center / 100% 100% no-repeat; will-change: transform, opacity; }
-.nap-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.3em; color: #F4F1EA; white-space: nowrap; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
-@media (prefers-reduced-motion: reduce) { .nap { height: auto; } .nap-stick { position: static; height: auto; padding: 24px 0; } .nap-hint { display: none; } }
+.js .np { opacity: 0; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); transition: transform 0.95s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.5s ease-out; transition-delay: var(--d, 0s); }
+.js .nap.on .np { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .np { opacity: 1; transform: none; transition: none; } }
 .base:hover circle, .base:focus-visible circle, .base:hover polygon { fill: #F2C919; }
 @media (prefers-reduced-motion: reduce) { .ball { display: none; } }
 .score-cell { flex: 1 1 130px; box-sizing: border-box; min-width: 0; padding: 12px 14px; border: 2px solid #2B3A45; background: #0E1216; display: flex; flex-direction: column; gap: 3px; }
@@ -96,16 +97,15 @@ a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
   </div>
 </section>
 
-<!-- ナポリタン：スクロールでコマが揃う -->
+<!-- ナポリタン：ページに来ると、コマが自動で寄ってくる -->
 <section id="kodawari" class="nap" aria-label="一塁側のナポリタン">
-  <div class="nap-stick">
-    <div class="nap-frame" role="img" aria-label="一塁側のナポリタンを紹介するマンガ風のポスター。こだわりの食材で、昔ながらの味を。その味の秘密は企業秘密。一塁側で、極上のナポリタンを。">
-      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 39.84%, 49.41% 39.58%, 0.00% 36.85%)"></div>
-      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 36.20%, 49.41% 39.06%, 47.66% 70.57%, 0.00% 71.35%)"></div>
-      <div class="np" aria-hidden="true" style="clip-path: polygon(49.41% 39.06%, 100.00% 39.32%, 100.00% 69.79%, 47.66% 70.57%)"></div>
-      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 70.83%, 100.00% 69.40%, 100.00% 100.00%, 0.00% 100.00%)"></div>
-    </div>
-    <span class="nap-hint" aria-hidden="true">スクロールでコマが揃う</span>
+  <div class="nap-frame" role="img" aria-label="一塁側のナポリタンを紹介するマンガ風のポスター。こだわり抜いた、その一皿。1 厳選した食材。2 特製ソース。3 隠し味。4 繊細な火加減。5 そして、完成。一塁側で、極上のナポリタンを。">
+      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 37.63%, 50.39% 37.50%, 0.00% 34.64%); --x:0;--y:-40%;--r:-2deg;--d:0s"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 33.98%, 50.39% 37.11%, 49.41% 57.29%, 0.00% 56.77%); --x:-70%;--y:0;--r:-8deg;--d:.18s"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(50.39% 37.11%, 100.00% 36.85%, 100.00% 57.68%, 49.41% 57.29%); --x:70%;--y:-6%;--r:7deg;--d:.34s"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 56.77%, 39.84% 57.29%, 39.06% 73.83%, 0.00% 74.22%); --x:-70%;--y:14%;--r:6deg;--d:.50s"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(39.84% 57.29%, 100.00% 57.55%, 100.00% 75.00%, 39.06% 73.83%); --x:70%;--y:10%;--r:-6deg;--d:.66s"></div>
+      <div class="np" aria-hidden="true" style="clip-path: polygon(0.00% 73.96%, 100.00% 74.87%, 100.00% 100.00%, 0.00% 100.00%); --x:0;--y:45%;--r:2deg;--d:.82s"></div>
   </div>
 </section>
 
@@ -193,22 +193,11 @@ a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
 
 (function(){
   var sec=document.getElementById('kodawari'); if(!sec) return;
-  var pcs=[].slice.call(sec.querySelectorAll('.np')); var hint=sec.querySelector('.nap-hint');
-  var cfg=[{a:0.00,b:0.40,x:0,y:-75,r:-3},{a:0.12,b:0.52,x:-85,y:0,r:-10},{a:0.24,b:0.64,x:85,y:12,r:9},{a:0.36,b:0.76,x:0,y:80,r:3}];
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function ease(t){return 1-Math.pow(1-t,3);}
-  function clamp(v){return Math.min(1,Math.max(0,v));}
-  function update(){
-    var h=window.innerHeight, rect=sec.getBoundingClientRect(), total=sec.offsetHeight-h;
-    var p=reduce?1:clamp((h*0.6-rect.top)/(h*0.6+total*0.8));
-    cfg.forEach(function(c,i){
-      var t=clamp((p-c.a)/(c.b-c.a)), k=1-ease(t);
-      pcs[i].style.transform='translate('+(c.x*k).toFixed(2)+'%,'+(c.y*k).toFixed(2)+'%) rotate('+(c.r*k).toFixed(2)+'deg)';
-      pcs[i].style.opacity=clamp(t*3).toFixed(2);
-    });
-    if(hint) hint.style.opacity=(1-clamp((p-0.6)/0.15)).toFixed(2);
-  }
-  window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+  if(!('IntersectionObserver' in window)){ sec.classList.add('on'); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ sec.classList.add('on'); io.disconnect(); } });
+  },{threshold:0.3});
+  io.observe(sec);
 })();
 </script>
 </body>
