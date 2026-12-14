@@ -88,15 +88,37 @@ a:focus-visible { outline: 3px solid #7CC4E6; outline-offset: 3px; }
 </section>
 
 <!-- 店主のひとこと -->
-<section id="owner" style="background: #1E2A33; color: #FFFFFF; padding: clamp(48px, 9vw, 112px) clamp(20px, 5vw, 56px)">
-  <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(20px, 3.5vw, 32px)">
-    <span style="font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-weight: 400; font-size: 20px; letter-spacing: 0.2em; color: #F2C919">店主より</span>
-    <h2 style="margin: 0; font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-weight: 400; font-size: clamp(56px, 22vw, 168px); line-height: 1.1; -webkit-text-stroke: 2px currentColor; color: #FFFFFF">酒は<br>生涯現役</h2>
-    <p style="margin: 0; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: clamp(20px, 5.4vw, 30px); line-height: 1.9; word-break: auto-phrase; text-wrap: pretty">夢中になって白球を追った、憧れのプロ野球選手を目指して。<br>しかし、年を経て、気付いたら相当の人数が野球好きのオヤジになっている。<br>しかも酒を呑んだら全員監督、評論家。</p>
-    <p style="margin: 0; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: clamp(20px, 5.4vw, 30px); line-height: 1.9; word-break: auto-phrase; text-wrap: pretty">そして、丸刈り青春時代の甘酸っぱい恋の事よりも忘れちゃいけない日本のソウルフードはナポリタン。一塁側自慢の逸品。</p>
-    <p style="margin: 8px 0 0; font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-weight: 400; font-size: clamp(32px, 8.8vw, 64px); line-height: 1.3; -webkit-text-stroke: 1.2px currentColor; color: #F2C919">立ち上がれ、そして<br>集まれ野球馬鹿！</p>
-    <span style="font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-weight: 400; font-size: 20px; text-align: right">一塁側　店主</span>
+<section id="owner" style="background: #1E2A33; color: #FFFFFF; padding: clamp(72px, 14vw, 176px) clamp(22px, 5vw, 56px)">
+<style>
+  .ow { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; }
+  .ow .by { font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-size: 20px; letter-spacing: 0.3em; color: #F2C919; }
+  .ow h2 { margin: clamp(14px, 3vw, 28px) 0 0; font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-weight: 400; font-size: clamp(56px, 22vw, 168px); line-height: 1.1; -webkit-text-stroke: 2px currentColor; }
+  .ow .rule { width: clamp(48px, 9vw, 96px); height: 4px; background: #F2C919; margin: clamp(36px, 7vw, 80px) 0; }
+  .ow .t { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: clamp(20px, 5.4vw, 30px); line-height: 2.05; margin: 0; word-break: auto-phrase; text-wrap: pretty; }
+  .ow .t + .t { margin-top: clamp(40px, 8vw, 88px); }
+  .ow .t span { display: block; }
+  .ow .t span + span { margin-top: 0.55em; }
+  .ow .fin { font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-weight: 400; font-size: clamp(34px, 9.4vw, 72px); line-height: 1.3; color: #F2C919; -webkit-text-stroke: 1.2px currentColor; margin: clamp(56px, 11vw, 128px) 0 0; }
+  .ow .sg { align-self: flex-end; margin-top: clamp(28px, 5vw, 56px); font-family: 'Yuji Boku', 'Yuji Syuku', serif; font-size: 20px; letter-spacing: 0.1em; }
+  .js .ow .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.2,0.8,0.25,1); }
+  .js .ow .rv.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .ow .rv { opacity: 1; transform: none; transition: none; } }
+</style>
+  <div class="ow">
+    <span class="by rv">店主より</span>
+    <h2 class="rv">酒は<br>生涯現役</h2>
+    <div class="rule rv"></div>
+    <p class="t rv"><span>夢中になって白球を追った、憧れのプロ野球選手を目指して。</span><span>しかし、年を経て、気付いたら相当の人数が野球好きのオヤジになっている。</span><span>しかも酒を呑んだら全員監督、評論家。</span></p>
+    <p class="t rv">そして、丸刈り青春時代の甘酸っぱい恋の事よりも忘れちゃいけない日本のソウルフードはナポリタン。一塁側自慢の逸品。</p>
+    <p class="fin rv">立ち上がれ、そして<br>集まれ野球馬鹿！</p>
+    <span class="sg rv">一塁側　店主</span>
   </div>
+  <script>
+  (function(){var els=document.querySelectorAll('#owner .rv');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:0.35});
+    els.forEach(function(e){io.observe(e)});})();
+  </script>
 </section>
 
 <!-- ナポリタン：ページに来ると、コマが自動で寄ってくる -->
